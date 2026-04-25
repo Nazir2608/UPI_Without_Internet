@@ -26,8 +26,7 @@ public class PaymentInstruction {
 
     public PaymentInstruction() {}
 
-    public PaymentInstruction(String senderVpa, String receiverVpa, BigDecimal amount,
-                              String pinHash, String nonce, Long signedAt) {
+    public PaymentInstruction(String senderVpa, String receiverVpa, BigDecimal amount, String pinHash, String nonce, Long signedAt) {
         this.senderVpa = senderVpa;
         this.receiverVpa = receiverVpa;
         this.amount = amount;

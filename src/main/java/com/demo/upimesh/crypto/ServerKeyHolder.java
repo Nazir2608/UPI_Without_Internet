@@ -33,8 +33,7 @@ public class ServerKeyHolder {
         KeyPairGenerator gen = KeyPairGenerator.getInstance("RSA");
         gen.initialize(2048);
         this.keyPair = gen.generateKeyPair();
-        log.info("Server RSA keypair generated (2048-bit). Public key fingerprint: {}",
-                getPublicKeyBase64().substring(0, 32) + "...");
+        log.info("Server RSA keypair generated (2048-bit). Public key fingerprint: {}", getPublicKeyBase64().substring(0, 32) + "...");
     }
 
     public PublicKey getPublicKey() {
