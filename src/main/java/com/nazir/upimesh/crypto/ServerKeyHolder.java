@@ -13,10 +13,10 @@ import java.util.Base64;
 
 /**
  * Holds the server's RSA keypair.
- *
+ * <p>
  * In production, the private key would live in an HSM (Hardware Security Module)
  * or at least a KMS like AWS KMS / HashiCorp Vault. NEVER in the JAR or source.
- *
+ * <p>
  * For this demo we generate a fresh keypair on every startup. The public key is
  * exposed via /api/server-key so the (simulated) sender devices can use it to
  * encrypt payloads.

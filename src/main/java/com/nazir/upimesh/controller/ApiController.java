@@ -12,26 +12,31 @@ import java.util.*;
 
 /**
  * Public REST surface.
- *
+ * <p>
  * The endpoints split into three groups:
- *   /api/server-key      → so simulated senders can fetch the server's public key
- *   /api/mesh/*          → simulator endpoints (inject, gossip, flush)
- *   /api/bridge/ingest   → THE real production endpoint a real bridge node would hit
- *   /api/accounts, /api/transactions → for the dashboard
+ * /api/server-key      → so simulated senders can fetch the server's public key
+ * /api/mesh/*          → simulator endpoints (inject, gossip, flush)
+ * /api/bridge/ingest   → THE real production endpoint a real bridge node would hit
+ * /api/accounts, /api/transactions → for the dashboard
  */
 @RestController
 @RequestMapping("/api")
 public class ApiController {
 
-    @Autowired private ServerKeyHolder serverKey;
-    @Autowired private DemoService demo;
-    @Autowired private MeshSimulatorService mesh;
-    @Autowired private BridgeIngestionService bridge;
-    @Autowired private AccountRepository accountRepo;
-    @Autowired private TransactionRepository txRepo;
-    @Autowired private IdempotencyService idempotency;
-
-    // ------------------------------------------------------------------ key
+    @Autowired
+    private ServerKeyHolder serverKey;
+    @Autowired
+    private DemoService demo;
+    @Autowired
+    private MeshSimulatorService mesh;
+    @Autowired
+    private BridgeIngestionService bridge;
+    @Autowired
+    private AccountRepository accountRepo;
+    @Autowired
+    private TransactionRepository txRepo;
+    @Autowired
+    private IdempotencyService idempotency;
 
     @GetMapping("/server-key")
     public Map<String, String> getServerPublicKey() {
@@ -42,17 +47,13 @@ public class ApiController {
         );
     }
 
-    // ---------------------------------------------------------------- demo
-
     /**
      * Demo helper: build a packet on the server (simulating a sender phone)
      * and inject it into the mesh at the given device.
      */
     @PostMapping("/demo/send")
     public ResponseEntity<?> demoSend(@RequestBody DemoSendRequest req) throws Exception {
-        MeshPacket packet = demo.createPacket(
-                req.senderVpa, req.receiverVpa, req.amount, req.pin,
-                req.ttl == null ? 5 : req.ttl);
+        MeshPacket packet = demo.createPacket(req.senderVpa, req.receiverVpa, req.amount, req.pin, req.ttl == null ? 5 : req.ttl);
 
         String startDevice = req.startDevice == null ? "phone-alice" : req.startDevice;
         mesh.inject(startDevice, packet);
@@ -74,8 +75,6 @@ public class ApiController {
         public String startDevice;
     }
 
-    // -------------------------------------------------------------- mesh sim
-
     @GetMapping("/mesh/state")
     public Map<String, Object> meshState() {
         List<Map<String, Object>> deviceData = new ArrayList<>();
@@ -89,25 +88,19 @@ public class ApiController {
                             .toList()
             ));
         }
-        return Map.of(
-                "devices", deviceData,
-                "idempotencyCacheSize", idempotency.size()
-        );
+        return Map.of("devices", deviceData, "idempotencyCacheSize", idempotency.size());
     }
 
     @PostMapping("/mesh/gossip")
     public Map<String, Object> meshGossip() {
         MeshSimulatorService.GossipResult r = mesh.gossipOnce();
-        return Map.of(
-                "transfers", r.transfers(),
-                "deviceCounts", r.deviceCounts()
-        );
+        return Map.of("transfers", r.transfers(), "deviceCounts", r.deviceCounts());
     }
 
     /**
      * "All bridge nodes simultaneously walk outside and get 4G."
      * They all upload everything they hold to /api/bridge/ingest.
-     *
+     * <p>
      * THIS is the moment the duplicate-storm idempotency case is tested:
      * if multiple bridge nodes hold the same packet, the server gets multiple
      * concurrent POSTs of the same ciphertext, and only one should settle.
@@ -132,10 +125,7 @@ public class ApiController {
             }
         });
 
-        return Map.of(
-                "uploadsAttempted", uploads.size(),
-                "results", results
-        );
+        return Map.of("uploadsAttempted", uploads.size(), "results", results);
     }
 
     @PostMapping("/mesh/reset")
@@ -161,8 +151,6 @@ public class ApiController {
         BridgeIngestionService.IngestResult r = bridge.ingest(packet, bridgeNodeId, hopCount);
         return ResponseEntity.ok(r);
     }
-
-    // ------------------------------------------------------------- accounts
 
     @GetMapping("/accounts")
     public List<Account> listAccounts() {

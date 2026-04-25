@@ -21,17 +21,17 @@ import java.util.Base64;
 
 /**
  * Hybrid encryption — the same pattern used by TLS, PGP, Signal, etc.
- *
+ * <p>
  * Why hybrid? RSA can only encrypt small data (~245 bytes for a 2048-bit key).
  * Our payment instruction (JSON) might be ~300 bytes, and in real use we might
  * include device certificates and signatures pushing it well over.
- *
+ * <p>
  * Solution: generate a fresh AES key per packet, encrypt the JSON with AES-GCM
  * (fast + authenticated), then encrypt JUST the AES key with RSA-OAEP.
- *
+ * <p>
  * Wire format (after base64 encoding):
- *   [ 256 bytes RSA-encrypted AES key ][ 12 bytes GCM IV ][ ciphertext + 16-byte tag ]
- *
+ * [ 256 bytes RSA-encrypted AES key ][ 12 bytes GCM IV ][ ciphertext + 16-byte tag ]
+ * <p>
  * AES-GCM is authenticated encryption: any single-bit tampering with the ciphertext
  * causes decryption to fail with an exception. This is what makes it safe for
  * untrusted intermediates to hold.
@@ -127,7 +127,7 @@ public class HybridCryptoService {
 
     /**
      * SHA-256 of the ciphertext. THIS is the idempotency key.
-     *
+     * <p>
      * Why ciphertext and not packetId? Because intermediates can rewrite packetId
      * but cannot forge a valid ciphertext for a different payload. Two delivered
      * copies of the same packet have identical ciphertexts, hence identical hashes.
