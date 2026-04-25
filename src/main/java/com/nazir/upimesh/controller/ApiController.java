@@ -1,8 +1,10 @@
-package com.demo.upimesh.controller;
+package com.nazir.upimesh.controller;
 
-import com.demo.upimesh.crypto.ServerKeyHolder;
+import com.nazir.upimesh.crypto.ServerKeyHolder;
 import com.demo.upimesh.model.*;
 import com.demo.upimesh.service.*;
+import com.nazir.upimesh.model.*;
+import com.nazir.upimesh.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

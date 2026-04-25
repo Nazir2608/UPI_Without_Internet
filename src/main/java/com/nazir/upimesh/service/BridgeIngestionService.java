@@ -1,9 +1,9 @@
-package com.demo.upimesh.service;
+package com.nazir.upimesh.service;
 
-import com.demo.upimesh.crypto.HybridCryptoService;
-import com.demo.upimesh.model.MeshPacket;
-import com.demo.upimesh.model.PaymentInstruction;
-import com.demo.upimesh.model.Transaction;
+import com.nazir.upimesh.crypto.HybridCryptoService;
+import com.nazir.upimesh.model.MeshPacket;
+import com.nazir.upimesh.model.PaymentInstruction;
+import com.nazir.upimesh.model.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

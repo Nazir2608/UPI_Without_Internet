@@ -1,4 +1,4 @@
-package com.demo.upimesh.controller;
+package com.nazir.upimesh.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

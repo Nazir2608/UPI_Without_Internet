@@ -1,13 +1,13 @@
-package com.demo.upimesh;
+package com.nazir.upimesh;
 
-import com.demo.upimesh.crypto.HybridCryptoService;
-import com.demo.upimesh.crypto.ServerKeyHolder;
-import com.demo.upimesh.model.MeshPacket;
-import com.demo.upimesh.model.PaymentInstruction;
-import com.demo.upimesh.model.AccountRepository;
-import com.demo.upimesh.service.BridgeIngestionService;
-import com.demo.upimesh.service.DemoService;
-import com.demo.upimesh.service.IdempotencyService;
+import com.nazir.upimesh.crypto.HybridCryptoService;
+import com.nazir.upimesh.crypto.ServerKeyHolder;
+import com.nazir.upimesh.model.MeshPacket;
+import com.nazir.upimesh.model.PaymentInstruction;
+import com.nazir.upimesh.model.AccountRepository;
+import com.nazir.upimesh.service.BridgeIngestionService;
+import com.nazir.upimesh.service.DemoService;
+import com.nazir.upimesh.service.IdempotencyService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

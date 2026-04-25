@@ -1,6 +1,6 @@
-package com.demo.upimesh.service;
+package com.nazir.upimesh.service;
 
-import com.demo.upimesh.model.MeshPacket;
+import com.nazir.upimesh.model.MeshPacket;
 
 import java.util.Collection;
 import java.util.Map;

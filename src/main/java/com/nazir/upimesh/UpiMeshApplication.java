@@ -1,4 +1,4 @@
-package com.demo.upimesh;
+package com.nazir.upimesh;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
